@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ロックバナナ2 〜8大アルゴリズムと整列ボスの謎〜</title>
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./lego-pixel-world.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="rm-hud">
+        <div class="rm-hud-item"><span>LIFE</span><strong id="rm-life">14/14</strong></div>
+        <div class="rm-hud-item"><span>WEAPON</span><strong id="rm-weapon">バスター</strong></div>
+        <div class="rm-hud-item"><span>E-CAN</span><strong id="rm-ecan">3</strong></div>
+        <div class="rm-hud-item"><span>DEFEATED</span><strong id="rm-boss-cnt">0/8</strong></div>
+        <div class="rm-tools">
+            <button type="button" class="rm-btn" onclick="toraModal.open()">📘 虎の巻</button>
+            <button type="button" id="btn-audio" class="rm-btn" onclick="toggleAudio()">🔇 OFF</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- タイトル＆3×3ボス選択画面 -->
+        <section id="screen-title" class="screen active">
+            <div class="rm-box">
+                <div class="rm-sub">情報I・第4章 // STAGE SELECT (8 ALGORITHM BOSSES)</div>
+                <h1>ロックバナナ2 〜8大アルゴリズムと整列ボスの謎〜</h1>
+                <p class="rm-lead">ボス枠を選ぶと中央のバナナの目線が動く！撃破で「知識武器」GET＆弱点ボスに2倍ダメージ！</p>
+                <div class="rm-grid3" id="boss-select-grid"></div>
+                <div class="rm-mutter" id="select-mutter"><strong>ロックバナナ：</strong>「時給1,100円で8大ボス討伐バナ…弱点武器とE缶でDr.バグ城までぶっ飛ばすバナ…」</div>
+                <div class="rm-actions">
+                    <button type="button" id="btn-start" class="rm-btn primary rm-pulse" onclick="openBoss(0)">▶ バブルマンへ出撃</button>
+                    <button type="button" class="rm-btn" onclick="showTab('password')">🔑 5×5パスワード</button>
+                    <button type="button" class="rm-btn" onclick="showTab('castle')">🏰 Dr.バグ城（共テ6問）</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- バトル／パスワード／ワイリー城画面 -->
+        <section id="screen-play" class="screen">
+            <nav class="st-tabs">
+                <button type="button" class="st-tab active" data-tab="battle" onclick="showTab('battle')">⚡ ボス決戦</button>
+                <button type="button" class="st-tab" data-tab="select" onclick="restartApp()">⊞ 8大ボス選択</button>
+                <button type="button" class="st-tab" data-tab="password" onclick="showTab('password')">🔑 5×5パスワード</button>
+                <button type="button" class="st-tab" data-tab="castle" onclick="showTab('castle')">🏰 Dr.バグ城(6問)</button>
+            </nav>
+
+            <!-- ボス決戦アリーナ -->
+            <div id="pane-battle" class="tab-pane active">
+                <div class="rm-box">
+                    <div class="battle-head">
+                        <h2 id="bat-boss-name">VS バブルマン</h2>
+                        <span class="weak-pill" id="bat-weak-info">装備：バスター</span>
+                    </div>
+                    <div class="weapon-bar" id="weapon-bar"></div>
+                    <div class="arena-grid">
+                        <!-- 左：自機縦ゲージ -->
+                        <div class="v-gauge-col">
+                            <span class="vg-lbl">YOU</span>
+                            <div class="v-gauge" id="vg-player"></div>
+                        </div>
+                        <!-- 中央：ビジュアル＆問題 -->
+                        <div class="arena-center">
+                            <div class="arena-sprites">
+                                <canvas id="bat-p-cv" width="56" height="56"></canvas>
+                                <span class="vs-txt">VS</span>
+                                <canvas id="bat-b-cv" width="56" height="56"></canvas>
+                                <div id="bat-beam" class="bat-beam" aria-hidden="true"></div>
+                                <div id="bat-ready" class="bat-ready" aria-hidden="true">READY</div>
+                            </div>
+                            <div class="quiz-visual" id="bat-svg"></div>
+                            <div class="bat-q-box" id="bat-q-box"></div>
+                            <div class="bat-ctrl">
+                                <button type="button" id="btn-ecan" class="rm-btn cyan" onclick="useEcan()">🥫 E缶を使う（残3）</button>
+                                <button type="button" class="rm-btn" onclick="restartApp()">⊞ ボス選択へ</button>
+                            </div>
+                            <div class="rm-mutter mini" id="bat-msg">問題に正解してボスの縦ゲージを削るバナ！</div>
+                        </div>
+                        <!-- 右：ボス縦ゲージ -->
+                        <div class="v-gauge-col">
+                            <span class="vg-lbl">BOSS</span>
+                            <div class="v-gauge boss" id="vg-boss"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5×5 パスワードグリッド -->
+            <div id="pane-password" class="tab-pane">
+                <div class="rm-box">
+                    <h2>🔑 5×5 パスワードグリッド（撃破状況＝2進数パターン）</h2>
+                    <p class="rm-lead">赤丸をクリックして手入力OK！右端の列5（P）は各行の赤丸を偶数個に保つ<strong>偶数パリティビット</strong>です。</p>
+                    <div class="pw-grid" id="pw-grid"></div>
+                    <div class="pw-actions">
+                        <button type="button" id="btn-pw-apply" class="rm-btn primary" onclick="applyPassword()">🔑 パスワード復元</button>
+                        <button type="button" id="btn-pw-sync" class="rm-btn" onclick="renderPassword(true)">🔄 現在状態を反映</button>
+                        <button type="button" id="btn-pw-clear" class="rm-btn" onclick="clearPwGrid()">🧹 クリア</button>
+                    </div>
+                    <div class="pw-status" id="pw-status">赤丸をクリックしてパリティ検算＆復元を試せるバナ！</div>
+                    <div class="rm-mutter mini" id="pw-summary">撃破 0/8 体（ビット列: 00000000）</div>
+                    <div class="weak-chart" id="weak-chart"></div>
+                </div>
+            </div>
+
+            <!-- Dr.バグ城 最終決戦 -->
+            <div id="pane-castle" class="tab-pane">
+                <div class="rm-box">
+                    <h2>🏰 Dr.バグ城 最終決戦（共通テスト実戦演習 全6問）</h2>
+                    <div class="castle-map">
+                        <svg viewBox="0 0 460 66" width="100%" style="max-width:460px;" role="img" aria-label="Dr.バグ城ルートマップ">
+                            <line x1="50" y1="34" x2="410" y2="34" stroke="#FACC15" stroke-width="3" stroke-dasharray="6 5"/>
+                            <circle cx="50" cy="34" r="14" fill="#1D4ED8" stroke="#FFF" stroke-width="2"/><text x="50" y="38" fill="#FFF" font-size="9" font-weight="bold" text-anchor="middle">S1</text>
+                            <circle cx="170" cy="34" r="14" fill="#0E7490" stroke="#FFF" stroke-width="2"/><text x="170" y="38" fill="#FFF" font-size="9" font-weight="bold" text-anchor="middle">S2</text>
+                            <circle cx="290" cy="34" r="14" fill="#7E22CE" stroke="#FFF" stroke-width="2"/><text x="290" y="38" fill="#FFF" font-size="9" font-weight="bold" text-anchor="middle">S3</text>
+                            <rect x="382" y="14" width="44" height="38" rx="4" fill="#DC2626" stroke="#FACC15" stroke-width="2"/><text x="404" y="37" fill="#FFF" font-size="10" font-weight="bold" text-anchor="middle">城</text>
+                        </svg>
+                    </div>
+                    <p class="rm-lead">全6問すべて中立SVG図解付き・<code>✂️</code>消去法対応。いつでも挑戦OK！</p>
+                    <div id="quiz-list"></div>
+                    <div class="rm-actions" style="margin-top:12px;">
+                        <button type="button" id="btn-finish-game" class="rm-btn primary" onclick="showClear()">🏆 エンディング＆あいことば</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- クリア画面 -->
+        <section id="screen-clear" class="screen">
+            <div class="rm-box">
+                <h2>🏆 WEAPON MASTER // ALL CLEAR!!</h2>
+                <div class="clear-stats">
+                    <div class="c-stat"><span>撃破ボス</span><strong id="clear-boss">0/8</strong></div>
+                    <div class="c-stat"><span>Dr.バグ城</span><strong id="clear-quiz">0/6</strong></div>
+                    <div class="c-stat"><span>残E缶</span><strong id="clear-ecan">3</strong></div>
+                </div>
+                <div class="rm-mutter"><strong>ロックバナナ：</strong>「Dr.バグ城も完全制覇バナ…ヘルメット脱いで14時間爆睡するバナ…」</div>
+                <div id="passcode-slot"></div>
+                <div class="rm-actions" style="margin-top:12px;">
+                    <button type="button" class="rm-btn primary" onclick="showTab('castle')">📝 演習を見直す</button>
+                    <button type="button" class="rm-btn" onclick="restartApp()">⊞ ボス選択へ</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- WEAPON GET モーダル -->
+    <div id="wg-banner" class="wg-banner" style="display:none;">
+        <div class="wg-card">
+            <div class="wg-title">★ WEAPON GET!! ★</div>
+            <div class="wg-body" id="wg-text"></div>
+            <button type="button" class="rm-btn primary" onclick="closeWeaponGet()">OK（ボス選択へ）</button>
+        </div>
+    </div>
+
+    <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
+    <script src="./lego-pixel-world.js"></script>
+    <script src="./lego-calc.js"></script>
+    <script src="./lego-ninjutsu.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
