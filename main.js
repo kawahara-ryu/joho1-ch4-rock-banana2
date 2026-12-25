@@ -12,7 +12,7 @@ const BOSSES = [
     {
         id: 0, name: 'バブルマン', sprite: 'tako', weapon: 'バブル交換', weakTo: '早期終了弾', dir: [-1, -1], defeated: false,
         topic: '隣接交換・昇順',
-        svg: `<svg viewBox="0 0 360 78" width="100%" style="max-width:360px;">${[5,2,4,1].map((v,i)=>`<rect x="${56+i*66}" y="${58-v*9}" width="44" height="${v*9}" fill="${i<2?'#FACC15':'#38BDF8'}"/><text x="${78+i*66}" y="73" fill="#F8FAFC" font-size="11" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図1：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 78" width="100%" style="max-width:360px;">${[5,2,4,1].map((v,i)=>`<rect x="${56+i*66}" y="${58-v*9}" width="44" height="${v*9}" fill="${i<2?'#FACC15':'#38BDF8'}"/><text x="${78+i*66}" y="73" fill="#F8FAFC" font-size="11" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg></div></div>`,
         qs: [
             { q: 'バブルソートで「隣り合う2要素」を比較・交換するとき、昇順の1周目終了後に確定するのは？', opts: ['最大値が右端へ確定', '最小値が右端へ確定', '中央値が先頭へ確定'], ans: 0, hint: '大きい値が右へ押し出されるよ！' },
             { q: '要素数 n の配列に対するバブルソートの内側ループ比較上限は？', opts: ['n - 2 - i', 'n', 'n + 1'], ans: 0, hint: 'i+1 を参照するので配列外に注意！' },
@@ -21,7 +21,7 @@ const BOSSES = [
     {
         id: 1, name: '選択マン', sprite: 'chikuwa', weapon: '最小ロック', weakTo: 'バブル交換', dir: [0, -1], defeated: false,
         topic: '最小値選択・交換',
-        svg: `<svg viewBox="0 0 360 66" width="100%" style="max-width:360px;">${[4,3,1,2].map((v,i)=>`<rect x="${56+i*66}" y="14" width="48" height="36" rx="5" fill="${v===1?'#EC4899':'#0F172A'}" stroke="#38BDF8"/><text x="${80+i*66}" y="37" fill="#FFF" font-size="13" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図2：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 66" width="100%" style="max-width:360px;">${[4,3,1,2].map((v,i)=>`<rect x="${56+i*66}" y="14" width="48" height="36" rx="5" fill="${v===1?'#EC4899':'#0F172A'}" stroke="#38BDF8"/><text x="${80+i*66}" y="37" fill="#FFF" font-size="13" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg></div></div>`,
         qs: [
             { q: '選択ソート（昇順）1周目の基本的な動きは？', opts: ['未整列の最小値を探して先頭と交換', '隣同士を全部交換', 'ランダムに入れ替える'], ans: 0, hint: '最小値の位置を覚えて最後に1回交換！' },
             { q: '[4, 3, 1, 2] の1周目交換後の並びは？', opts: ['[1, 3, 4, 2]', '[1, 4, 3, 2]', '[3, 4, 1, 2]'], ans: 0, hint: '先頭4と最小値1を直接スワップ！' },
@@ -30,7 +30,7 @@ const BOSSES = [
     {
         id: 2, name: '挿入マン', sprite: 'onigiri', weapon: 'インサート', weakTo: '最小ロック', dir: [1, -1], defeated: false,
         topic: '整列済みへの挿入',
-        svg: `<svg viewBox="0 0 360 66" width="100%" style="max-width:360px;">${[2,5,8,4].map((v,i)=>`<rect x="${56+i*66}" y="14" width="48" height="36" rx="5" fill="${i===3?'#FACC15':'#14532D'}" stroke="#FFF"/><text x="${80+i*66}" y="37" fill="${i===3?'#000':'#FFF'}" font-size="13" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図3：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 66" width="100%" style="max-width:360px;">${[2,5,8,4].map((v,i)=>`<rect x="${56+i*66}" y="14" width="48" height="36" rx="5" fill="${i===3?'#FACC15':'#14532D'}" stroke="#FFF"/><text x="${80+i*66}" y="37" fill="${i===3?'#000':'#FFF'}" font-size="13" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg></div></div>`,
         qs: [
             { q: 'トランプの手札を並べるのに最も近い整列アルゴリズムは？', opts: ['挿入ソート', '線形探索', 'ハフマン符号'], ans: 0, hint: '整列済みの列の正しい位置へ差し込む！' },
             { q: 'すでにほぼ昇順に並んでいる配列で高速に終わるのは？', opts: ['挿入ソート', '常に全通り交換', 'ランダムソート'], ans: 0, hint: 'ずらす回数がほぼ0で済むよ！' },
@@ -39,7 +39,7 @@ const BOSSES = [
     {
         id: 3, name: '線形マン', sprite: 'ham', weapon: 'リニア走査', weakTo: 'インサート', dir: [-1, 0], defeated: false,
         topic: '逐次探索・番兵法',
-        svg: `<svg viewBox="0 0 360 56" width="100%" style="max-width:360px;">${[9,2,7,4,6].map((v,i)=>`<rect x="${30+i*62}" y="12" width="52" height="32" rx="4" fill="#0F172A" stroke="#38BDF8"/><text x="${56+i*62}" y="33" fill="#FFF" font-size="12" text-anchor="middle">${v}</text>`).join('')}</svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図4：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 56" width="100%" style="max-width:360px;">${[9,2,7,4,6].map((v,i)=>`<rect x="${30+i*62}" y="12" width="52" height="32" rx="4" fill="#0F172A" stroke="#38BDF8"/><text x="${56+i*62}" y="33" fill="#FFF" font-size="12" text-anchor="middle">${v}</text>`).join('')}</svg></div></div>`,
         qs: [
             { q: '未整列の配列でも確実に使える探索法は？', opts: ['線形探索', '二分探索', 'ハッシュ固定'], ans: 0, hint: '先頭から1個ずつ調べるから順番不問！' },
             { q: '要素数 10個 の配列に対する線形探索の最悪比較回数は？', opts: ['10回', '4回', '2回'], ans: 0, hint: '見つからない時は全要素を調べるよ！' },
@@ -48,7 +48,7 @@ const BOSSES = [
     {
         id: 4, name: '二分マン', sprite: 'penguin', weapon: 'ハーフカット', weakTo: 'リニア走査', dir: [1, 0], defeated: false,
         topic: '昇順前提・範囲半減',
-        svg: `<svg viewBox="0 0 360 56" width="100%" style="max-width:360px;">${[5,12,18,27,34].map((v,i)=>`<rect x="${30+i*62}" y="12" width="52" height="32" rx="4" fill="${i===2?'#FACC15':'#0F172A'}" stroke="#22D3EE"/><text x="${56+i*62}" y="33" fill="${i===2?'#000':'#FFF'}" font-size="12" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図5：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 56" width="100%" style="max-width:360px;">${[5,12,18,27,34].map((v,i)=>`<rect x="${30+i*62}" y="12" width="52" height="32" rx="4" fill="${i===2?'#FACC15':'#0F172A'}" stroke="#22D3EE"/><text x="${56+i*62}" y="33" fill="${i===2?'#000':'#FFF'}" font-size="12" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg></div></div>`,
         qs: [
             { q: '二分探索を使うための必須前提条件は？', opts: ['データが整列済みであること', '要素数が奇数であること', '負の数がないこと'], ans: 0, hint: '大小比較で半分捨てるから順序が必須！' },
             { q: 'A[chuo] < target のとき、正しい更新式は？', opts: ['hidari = chuo + 1', 'hidari = chuo', 'migi = chuo + 1'], ans: 0, hint: '+1を忘れると無限ループの罠！' },
@@ -57,7 +57,7 @@ const BOSSES = [
     {
         id: 5, name: '再帰マン', sprite: 'wolf', weapon: '再帰コール', weakTo: 'ハーフカット', dir: [-1, 1], defeated: false,
         topic: '終了条件・スタック',
-        svg: `<svg viewBox="0 0 360 72" width="100%" style="max-width:360px;"><rect x="30" y="14" width="90" height="40" rx="5" fill="#1D4ED8"/><text x="75" y="38" fill="#FFF" font-size="11" text-anchor="middle">fact(3)</text><text x="135" y="38" fill="#FACC15">→</text><rect x="155" y="14" width="90" height="40" rx="5" fill="#7E22CE"/><text x="200" y="38" fill="#FFF" font-size="11" text-anchor="middle">fact(2)</text><text x="260" y="38" fill="#FACC15">→</text><rect x="280" y="14" width="60" height="40" rx="5" fill="#15803D"/><text x="310" y="38" fill="#FFF" font-size="11" text-anchor="middle">1</text></svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図6：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 72" width="100%" style="max-width:360px;"><rect x="30" y="14" width="90" height="40" rx="5" fill="#1D4ED8"/><text x="75" y="38" fill="#FFF" font-size="11" text-anchor="middle">fact(3)</text><text x="135" y="38" fill="#FACC15">→</text><rect x="155" y="14" width="90" height="40" rx="5" fill="#7E22CE"/><text x="200" y="38" fill="#FFF" font-size="11" text-anchor="middle">fact(2)</text><text x="260" y="38" fill="#FACC15">→</text><rect x="280" y="14" width="60" height="40" rx="5" fill="#15803D"/><text x="310" y="38" fill="#FFF" font-size="11" text-anchor="middle">1</text></svg></div></div>`,
         qs: [
             { q: '再帰関数で「無限呼び出し」を防ぐために絶対に必須なものは？', opts: ['終了条件（ベースケース）', 'グローバル変数', '2次元配列'], ans: 0, hint: 'n == 0 なら 1 を返すなどの出口！' },
             { q: 'fact(3) = 3 × fact(2)、fact(1) = 1 のとき fact(3) の値は？', opts: ['6', '3', '9'], ans: 0, hint: '3 × 2 × 1 = 6！' },
@@ -66,7 +66,7 @@ const BOSSES = [
     {
         id: 6, name: '配列マン', sprite: 'shiba', weapon: 'シフト壁', weakTo: '再帰コール', dir: [0, 1], defeated: false,
         topic: '左シフト・配列外参照',
-        svg: `<svg viewBox="0 0 360 56" width="100%" style="max-width:360px;">${['A','B','C','D'].map((v,i)=>`<rect x="${56+i*64}" y="12" width="50" height="32" rx="4" fill="#0B2A7A" stroke="#38BDF8"/><text x="${81+i*64}" y="33" fill="#FFF" font-size="12" text-anchor="middle">${v}</text>`).join('')}</svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図7：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 56" width="100%" style="max-width:360px;">${['A','B','C','D'].map((v,i)=>`<rect x="${56+i*64}" y="12" width="50" height="32" rx="4" fill="#0B2A7A" stroke="#38BDF8"/><text x="${81+i*64}" y="33" fill="#FFF" font-size="12" text-anchor="middle">${v}</text>`).join('')}</svg></div></div>`,
         qs: [
             { q: '要素数 n の配列を左へ1つ詰める（L[i] = L[i+1]）ループ上限は？', opts: ['n - 2', 'n - 1', 'n'], ans: 0, hint: '最後が L[n-2] = L[n-1] になるよ！' },
             { q: '添字が 0〜4 の配列で L[5] を参照すると起きることは？', opts: ['配列外参照エラー', '自動で0が返る', '先頭に戻る'], ans: 0, hint: '5番目は存在しないのでエラー！' },
@@ -75,7 +75,7 @@ const BOSSES = [
     {
         id: 7, name: 'トレースマン', sprite: 'cat', weapon: '早期終了弾', weakTo: 'シフト壁', dir: [1, 1], defeated: false,
         topic: '交換フラグ・トレース',
-        svg: `<svg viewBox="0 0 360 56" width="100%" style="max-width:360px;"><rect x="30" y="10" width="140" height="36" rx="6" fill="#78350F" stroke="#FACC15"/><text x="100" y="32" fill="#FEF08A" font-size="11" text-anchor="middle">changed == 0 ?</text><text x="190" y="32" fill="#FACC15">→</text><rect x="210" y="10" width="120" height="36" rx="6" fill="#14532D" stroke="#22C55E"/><text x="270" y="32" fill="#86EFAC" font-size="11" text-anchor="middle">繰り返し終了!</text></svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図8：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 56" width="100%" style="max-width:360px;"><rect x="30" y="10" width="140" height="36" rx="6" fill="#78350F" stroke="#FACC15"/><text x="100" y="32" fill="#FEF08A" font-size="11" text-anchor="middle">changed == 0 ?</text><text x="190" y="32" fill="#FACC15">→</text><rect x="210" y="10" width="120" height="36" rx="6" fill="#14532D" stroke="#22C55E"/><text x="270" y="32" fill="#86EFAC" font-size="11" text-anchor="middle">繰り返し終了!</text></svg></div></div>`,
         qs: [
             { q: 'バブルソートの1周で交換フラグ changed が 0 のままなら？', opts: ['すでに整列済みで打ち切れる', '逆順になった', '最初からやり直し'], ans: 0, hint: '1回も交換不要＝全要素昇順！' },
             { q: '最小値探索で「同着なら最小番号を残す」比較記号は？', opts: ['<', '<=', '=='], ans: 0, hint: '<= だと後ろの番号に上書きされるよ！' },
@@ -377,7 +377,7 @@ function applyPassword() {
 const toraModal = LegoUI.createToraModal({
     modalId: 'modal-tora', title: '📘 虎の巻：整列＆探索アルゴリズム', soundEngine: sound,
     tabs: [
-        { label: '1. 3大ソート', html: '<p><strong>バブル</strong>=隣を交換 / <strong>選択</strong>=最小を探して交換 / <strong>挿入</strong>=整列済みへ差し込む。</p><svg viewBox="0 0 360 72" width="100%" style="max-width:360px;background:#02091E;border:1px solid #38BDF8;border-radius:6px;"><text x="180" y="30" fill="#FACC15" font-size="12" text-anchor="middle">昇順ソート1周目：バブルは右端(最大)確定</text><text x="180" y="52" fill="#86EFAC" font-size="12" text-anchor="middle">選択は左端(最小)確定！</text></svg>' },
+        { label: '1. 3大ソート', html: '<div class="lego-concept-card" style="margin-top:0;margin-bottom:8px;"><img src="./card_binary_loop.jpg" alt="🔁 1コマ攻略：二分探索の +1 / -1 忘れで無限ループ！" loading="lazy"><div class="lego-concept-meta"><h5>🔁 1コマ攻略：二分探索の +1 / -1 忘れで無限ループ！</h5><p>整列済み配列を毎回半分に絞る時は、確認済みの中央 chuo を必ず外して更新しよう！</p></div></div><p><strong>バブル</strong>=隣を交換 / <strong>選択</strong>=最小を探して交換 / <strong>挿入</strong>=整列済みへ差し込む。</p><svg viewBox="0 0 360 72" width="100%" style="max-width:360px;background:#02091E;border:1px solid #38BDF8;border-radius:6px;"><text x="180" y="30" fill="#FACC15" font-size="12" text-anchor="middle">昇順ソート1周目：バブルは右端(最大)確定</text><text x="180" y="52" fill="#86EFAC" font-size="12" text-anchor="middle">選択は左端(最小)確定！</text></svg>' },
         { label: '2. 探索比較', html: '<p>線形探索=最悪 <code>N回</code> / 二分探索=整列済必須で最悪約 <code>log₂N回</code>（切り上げ）。</p><svg viewBox="0 0 360 72" width="100%" style="max-width:360px;background:#02091E;border:1px solid #22D3EE;border-radius:6px;"><text x="180" y="42" fill="#67E8F9" font-size="12" text-anchor="middle">N=32：線形32回 vs 二分最大6回！</text></svg>' },
         { label: '3. 再帰＆DNCL', html: '<p>再帰は<strong>終了条件</strong>が必須。左シフトは <code>0〜n-2</code>。交換0回なら <code>changed==0</code> で早期終了！</p>' },
     ]
@@ -386,8 +386,9 @@ const toraModal = LegoUI.createToraModal({
 const quizDataRaw = [
     {
         title: 'Q1. バブルソート1周目の終了結果',
+        conceptCard: {"img": "./card_binary_loop.jpg", "title": "🔁 1コマ攻略：二分探索の +1 / -1 忘れで無限ループ！", "caption": "整列済み配列を毎回半分に絞る時は、確認済みの中央 chuo を必ず外して更新しよう！"},
         text: '図の配列 <code>[5, 2, 4, 1]</code> を昇順バブルソートで1周（先頭から隣同士を比較交換）した結果はどれか。',
-        svg: `<svg viewBox="0 0 360 66" width="100%" style="max-width:360px;">${[5,2,4,1].map((v,i)=>`<rect x="${56+i*66}" y="14" width="48" height="36" rx="4" fill="#0B2A7A" stroke="#38BDF8"/><text x="${80+i*66}" y="37" fill="#FFF" font-size="13" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図9：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 66" width="100%" style="max-width:360px;">${[5,2,4,1].map((v,i)=>`<rect x="${56+i*66}" y="14" width="48" height="36" rx="4" fill="#0B2A7A" stroke="#38BDF8"/><text x="${80+i*66}" y="37" fill="#FFF" font-size="13" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg></div></div>`,
         opts: ['[1, 2, 4, 5]', '[2, 4, 1, 5]', '[2, 1, 4, 5]', '[1, 5, 2, 4]'],
         ans: 1, exp: '(5,2)→[2,5,4,1]、(5,4)→[2,4,5,1]、(5,1)→[2,4,1,5] となります。',
         elimReasons: {
@@ -399,7 +400,7 @@ const quizDataRaw = [
     {
         title: 'Q2. 選択ソート1周目の交換結果',
         text: '図の配列 <code>[4, 3, 1, 2]</code> を昇順選択ソートで1周（最小値を先頭と交換）した結果はどれか。',
-        svg: `<svg viewBox="0 0 360 66" width="100%" style="max-width:360px;">${[4,3,1,2].map((v,i)=>`<rect x="${56+i*66}" y="14" width="48" height="36" rx="4" fill="#0B2A7A" stroke="#FACC15"/><text x="${80+i*66}" y="37" fill="#FFF" font-size="13" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図10：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 66" width="100%" style="max-width:360px;">${[4,3,1,2].map((v,i)=>`<rect x="${56+i*66}" y="14" width="48" height="36" rx="4" fill="#0B2A7A" stroke="#FACC15"/><text x="${80+i*66}" y="37" fill="#FFF" font-size="13" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg></div></div>`,
         opts: ['[3, 4, 1, 2]', '[1, 4, 3, 2]', '[1, 3, 4, 2]', '[2, 3, 1, 4]'],
         ans: 2, exp: '最小値1（添字2）と先頭4（添字0）を交換するので [1, 3, 4, 2] です。',
         elimReasons: {
@@ -411,7 +412,7 @@ const quizDataRaw = [
     {
         title: 'Q3. 挿入ソートの差し込み結果',
         text: '整列済み部分 <code>[2, 5, 8]</code> の次に <code>4</code> を昇順で挿入した結果はどれか。',
-        svg: `<svg viewBox="0 0 360 66" width="100%" style="max-width:360px;">${[2,5,8,4].map((v,i)=>`<rect x="${56+i*66}" y="14" width="48" height="36" rx="4" fill="${i===3?'#78350F':'#14532D'}" stroke="#FFF"/><text x="${80+i*66}" y="37" fill="#FFF" font-size="13" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図11：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 66" width="100%" style="max-width:360px;">${[2,5,8,4].map((v,i)=>`<rect x="${56+i*66}" y="14" width="48" height="36" rx="4" fill="${i===3?'#78350F':'#14532D'}" stroke="#FFF"/><text x="${80+i*66}" y="37" fill="#FFF" font-size="13" font-weight="bold" text-anchor="middle">${v}</text>`).join('')}</svg></div></div>`,
         opts: ['[4, 2, 5, 8]', '[2, 4, 5, 8]', '[2, 5, 4, 8]', '[2, 5, 8, 4]'],
         ans: 1, exp: '8→5の左へ差し込まれるため [2, 4, 5, 8] です。',
         elimReasons: {
@@ -423,7 +424,7 @@ const quizDataRaw = [
     {
         title: 'Q4. バブルソート早期終了フラグ',
         text: '図の <code>changed == 0</code> 判定を入れる目的として正しいものはどれか。',
-        svg: `<svg viewBox="0 0 360 62" width="100%" style="max-width:360px;"><rect x="60" y="12" width="240" height="38" rx="6" fill="#0B2A7A" stroke="#FACC15"/><text x="180" y="36" fill="#FDE047" font-size="12" font-family="Consolas" text-anchor="middle">もし changed == 0 ならば 終了</text></svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図12：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 62" width="100%" style="max-width:360px;"><rect x="60" y="12" width="240" height="38" rx="6" fill="#0B2A7A" stroke="#FACC15"/><text x="180" y="36" fill="#FDE047" font-size="12" font-family="Consolas" text-anchor="middle">もし changed == 0 ならば 終了</text></svg></div></div>`,
         opts: ['比較回数を毎回2倍に増やす', '配列の要素を逆順に並べ直す', '交換0回なら整列完了で終了', '添字が負になるまで繰り返す'],
         ans: 2, exp: '1周を通して交換が1回もなければすでに整列済みのため無駄な周回を省けます。',
         elimReasons: {
@@ -435,7 +436,7 @@ const quizDataRaw = [
     {
         title: 'Q5. 線形探索と二分探索の比較回数',
         text: 'データ数 <code>N = 32</code> の整列済み配列における最悪比較回数（目安）はどれか。',
-        svg: `<svg viewBox="0 0 360 64" width="100%" style="max-width:360px;"><line x1="40" y1="50" x2="320" y2="50" stroke="#94A3B8" stroke-width="2"/><line x1="40" y1="50" x2="300" y2="12" stroke="#EF4444" stroke-width="2.5"/><line x1="40" y1="50" x2="300" y2="40" stroke="#22D3EE" stroke-width="2.5"/><text x="275" y="20" fill="#FCA5A5" font-size="10">線形</text><text x="275" y="38" fill="#67E8F9" font-size="10">二分</text></svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図13：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 64" width="100%" style="max-width:360px;"><line x1="40" y1="50" x2="320" y2="50" stroke="#94A3B8" stroke-width="2"/><line x1="40" y1="50" x2="300" y2="12" stroke="#EF4444" stroke-width="2.5"/><line x1="40" y1="50" x2="300" y2="40" stroke="#22D3EE" stroke-width="2.5"/><text x="275" y="20" fill="#FCA5A5" font-size="10">線形</text><text x="275" y="38" fill="#67E8F9" font-size="10">二分</text></svg></div></div>`,
         opts: ['線形16回・二分6回である', '線形32回・二分6回である', '線形32回・二分16回である', '線形8回・二分4回である'],
         ans: 1, exp: '線形は32回、二分は 32→16→8→4→2→1 で最大6回となります。',
         elimReasons: {
@@ -447,7 +448,7 @@ const quizDataRaw = [
     {
         title: 'Q6. 再帰関数 fact(4) の返却値',
         text: '図のコールスタックで <code>fact(n) = n × fact(n-1)</code>（<code>fact(1)=1</code>）を実行したとき <code>fact(4)</code> は？',
-        svg: `<svg viewBox="0 0 360 62" width="100%" style="max-width:360px;"><text x="180" y="36" fill="#FDE047" font-size="13" font-family="Consolas" text-anchor="middle">fact(4) → 4 × 3 × 2 × 1 = ?</text></svg>`,
+        svg: `<div class="mock-vis-wrap"><div class="mock-vis-cap">📊 図14：問題資料</div><div class="mock-vis-svg-box"><svg viewBox="0 0 360 62" width="100%" style="max-width:360px;"><text x="180" y="36" fill="#FDE047" font-size="13" font-family="Consolas" text-anchor="middle">fact(4) → 4 × 3 × 2 × 1 = ?</text></svg></div></div>`,
         opts: ['返却値は合計 10 である', '返却値は合計 16 である', '返却値は合計 24 である', '返却値は合計 32 である'],
         ans: 2, exp: '4 × 3 × 2 × 1 = 24 です。',
         elimReasons: {
